@@ -2,6 +2,7 @@ Demo Steps
 
 TOML -> shards (PR #4843)
 
+```
 [configuration]
 config = 'triple'
 storageEngineType = 3
@@ -9,6 +10,7 @@ processesPerMachine = 3
 coordinators = 3
 machineCount = 15
 splits = "a:b:c"
+```
 
 => TestConfig
 => SimulationConfig

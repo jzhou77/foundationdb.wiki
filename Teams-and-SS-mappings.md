@@ -1,3 +1,7 @@
+`\xff` key space is system key space. Part of it is `txnStateStore`, also stored on TLogs.
+
+
+```
 // A map from teamId to list of storage servers in that team.
 extern const KeyRef storageTeamIdKeyPrefix;
 
@@ -5,7 +9,7 @@ extern const KeyRef storageTeamIdKeyPrefix;
 // The first team in the list is that storage server's own team, i.e., no
 // other storage servers are in that team.
 extern const KeyRef storageServerToTeamIdKeyPrefix;
-
+```
 
 Master assignes seed storage servers to unique teams in [sendInitialCommitToResolvers](https://github.com/jzhou77/foundationdb/blob/c51849417cb698bd1b4557a4117fe995dffdc14a/fdbserver/masterserver.actor.cpp#L966). Key is `storageServerToTeamIdKey(ss)`, value is `encodeStorageServerToTeamIdValue({ teamId })` in `txnStateStore`, which is broadcast to all commit proxies.
 

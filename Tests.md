@@ -19,7 +19,7 @@ To enable this, change `MUTATION_TRACKING_ENABLED` to `1` and in `MutationTracki
 
 Adding trace events if better than `std::cout`, for additional information of simulation time and role. The trace log is also easier for repeated search/grep operations.
 
-## Tests
+## Test Workloads
 
 ### `ApiCorrectness.actor.cpp`
 ### `ApiWorkload.actor.cpp`
@@ -31,8 +31,15 @@ Adding trace events if better than `std::cout`, for additional information of si
 ### `AtomicRestore.actor.cpp`
 ### `AtomicSwitchover.actor.cpp`
 ### `BackgroundSelectors.actor.cpp`
+
 ### `BackupAndParallelRestoreCorrectness.actor.cpp`
+
+Backup the database and use FastRestore to restore cluster data.
+
 ### `BackupCorrectness.actor.cpp`
+
+Backup the database and restore the cluster data.
+
 ### `BackupToBlob.actor.cpp`
 ### `BackupToDBAbort.actor.cpp`
 ### `BackupToDBCorrectness.actor.cpp`
@@ -142,13 +149,11 @@ This means there is data corruption in the DB. The cycle test has a loop: e.g., 
 
 ### Backup failure (data corruption) in VV
 
-Branch: `version-vector-prototype`
+* Branch: `version-vector-prototype`
+* Commit: `44fe89333`
+* Seed: `-r simulation --crash --logsize 1024MB -f ./foundationdb/tests/slow/ApiCorrectnessAtomicRestore.toml -s 600630827 -b off`
 
-Commit: `44fe89333`
-
-Seed: `-r simulation --crash --logsize 1024MB -f ./foundationdb/tests/slow/ApiCorrectnessAtomicRestore.toml -s 600630827 -b off`
-
-est complains data corruption:
+The test complains data corruption:
 ```
 DB Range:
 7: 0000000000lfp 713

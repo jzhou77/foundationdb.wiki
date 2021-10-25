@@ -1,6 +1,9 @@
 ## Debugging Techniques
 
 ### `debugTransaction`
+
+This is useful to track how a transaction is processed from client, i.e., NativeAPI, to server processes (e.g., proxy, tlog, and storage servers).
+
 By calling `tr.debugTransaction(UID debugID)`, both reads and commits of the transaction will be logged. Just searching for the `debugID` in the log, and note this ID is attached to other IDs during the processing. 
 
 Note: adding this can change random seed and you may not reproduce the problem.
@@ -8,7 +11,13 @@ Note: adding this can change random seed and you may not reproduce the problem.
 
 ### `DEBUG_MUTATION`
 
-### 
+This is useful to tracking mutations of a specific version or a specific key (range). For example, in the data corruption example below, this technique is used to confirm a key (and a backup mutation) is modified (committed).
+
+To enable this, change `MUTATION_TRACKING_ENABLED` to `1` and in `MutationTracking.h` and modify `MutationTracking.cpp` with the version or key (range). Then look for `MutationTracking` in trace events.
+
+### Add More Trace Events
+
+Adding trace events if better than `std::cout`, for additional information of simulation time and role. The trace log is also easier for repeated search/grep operations.
 
 ## Tests
 

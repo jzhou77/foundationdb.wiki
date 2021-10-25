@@ -19,3 +19,4 @@ Commit proxy receives `TxnStateRequest` broadcast, and populates `commitData.ssT
 * Generate private mutations for specific or all storage servers, e.g., `serverKeys` or `serverTags` mutations.
 * Update `txnStateStore` so that all proxies have the exact the same copy
 
+Each SS's own team: typical mapping is `ptxn::StorageTeamID team(tag.locality, tag.id);`

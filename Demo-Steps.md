@@ -41,3 +41,9 @@ Proxy
 Proxy -> master ReportRawCommittedVersionRequest
 	max()
 
+## Seed
+`r -r simulation --crash --logsize 1024MB --knob_tlog_new_interface=1 -f src/foundationdb/tests/ptxn/CycleTest.toml -s 100 -b off`
+
+cmr | grep -E 'SSTeam' | s | less
+
+Type="ServerTag" Machine="2.0.1.3:1:tls" ID="98995bbcca0a0877" Server="345ac520e5ba8396" Tag="0:4"

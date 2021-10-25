@@ -11,7 +11,7 @@ Note: adding this can change random seed and you may not reproduce the problem.
 
 ### `DEBUG_MUTATION`
 
-This is useful to tracking mutations of a specific version or a specific key (range). For example, in the data corruption example below, this technique is used to confirm a key (and a backup mutation) is modified (committed).
+This is useful to tracking mutations of a specific version or a specific key (range). For example, in the [data corruption example](#backup-failure-data-corruption-in-vv) below, this technique is used to confirm a key (and a backup mutation) is modified (committed).
 
 To enable this, change `MUTATION_TRACKING_ENABLED` to `1` and in `MutationTracking.h` and modify `MutationTracking.cpp` with the version or key (range). Then look for `MutationTracking` in trace events.
 

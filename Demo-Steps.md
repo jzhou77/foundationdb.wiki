@@ -45,5 +45,7 @@ Proxy -> master ReportRawCommittedVersionRequest
 `r -r simulation --crash --logsize 1024MB --knob_tlog_new_interface=1 -f src/foundationdb/tests/ptxn/CycleTest.toml -s 100 -b off`
 
 cmr | grep -E 'SSTeam' | s | less
+cmr | grep StorageMetrics | s | sed -e 's/Elapse.*BytesInput=/Input=/' -e 's/BytesFetche.*//' | less
+TestSetupComplete|TestComplete|CheckingResults|TestFetchingMetrics
 
 Type="ServerTag" Machine="2.0.1.3:1:tls" ID="98995bbcca0a0877" Server="345ac520e5ba8396" Tag="0:4"

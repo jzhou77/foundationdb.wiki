@@ -14,6 +14,8 @@ This means there is data corruption in the DB. The cycle test has a loop: e.g., 
 
 ## Sample Debug Sessions
 
+### Backup failure (data corruption) in VV
+
 Branch: `version-vector-prototype`
 
 Commit: `44fe89333`

@@ -1,6 +1,10 @@
 ## Debugging Techniques
 
 ### `debugTransaction`
+By calling `tr.debugTransaction(UID debugID)`, both reads and commits of the transaction will be logged. Just searching for the `debugID` in the log, and note this ID is attached to other IDs during the processing. 
+
+Note: adding this can change random seed and you may not reproduce the problem.
+
 
 ### `DEBUG_MUTATION`
 

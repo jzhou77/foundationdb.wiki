@@ -1,5 +1,7 @@
 ## Debugging Techniques
 
+### Look for Severity 40 Events
+
 ### `debugTransaction`
 
 This is useful to track how a transaction is processed from client, i.e., NativeAPI, to server processes (e.g., proxy, tlog, and storage servers).

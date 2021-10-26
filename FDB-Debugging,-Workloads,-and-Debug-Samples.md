@@ -19,6 +19,36 @@ To enable this, change `MUTATION_TRACKING_ENABLED` to `1` and in `MutationTracki
 
 Adding trace events if better than `std::cout`, for additional information of simulation time and role. The trace log is also easier for repeated search/grep operations.
 
+### `fdbdecode` for Parsing Backup Mutation Logs
+
+Sometimes we need to know mutations in the backup, then `fdbdecode` becomes handy.
+
+The following is an example of using this tool. Note the mutation log starts at version `MinLogBeginVersion` and ends at `MaxLogEndVersion`. If the target mutation is within this range, then the tool should find it.
+
+```
+./cbuild_output/bin/fdbdecode -r file:///root/simfdb/backups/backup-1970-01-01-00-01-48.793374/ 
+Params: ContainerURL: file:///root/simfdb/backups/backup-1970-01-01-00-01-48.793374/, FileFilter: , list_only: false
+
+URL: file:///root/simfdb/backups/backup-1970-01-01-00-01-48.793374/
+Restorable: true
+Partitioned logs: false
+Snapshot:  startVersion=299866656 (maxLogEnd -0.00 days)  endVersion=301988136 (maxLogEnd -0.00 days)  totalBytes=10647884  restorable=true  expiredPct=0.00
+SnapshotBytes: 10647884
+MinLogBeginVersion:      298765213 (maxLogEnd -0.00 days)
+ContiguousLogEndVersion: 338765213 (maxLogEnd -0.00 days)
+MaxLogEndVersion:        338765213 (maxLogEnd -0.00 days)
+MinRestorableVersion:    301988136 (maxLogEnd -0.00 days)
+MaxRestorableVersion:    338765212 (maxLogEnd -0.00 days)
+
+Relevant files are:  2 log files
+beginVersion:298765213 endVersion:318765213 blockSize:1048576 filename:logs/0000/0000/log,298765213,318765213,e0f3e48993e59f5d28b677c352640d30,1048576 fileSize:24159023 tagId: (None)
+beginVersion:318765213 endVersion:338765213 blockSize:1048576 filename:logs/0000/0000/log,318765213,338765213,c0b471ad226e5ff4f95a85cd04aa823e,1048576 fileSize:2441829 tagId: (None)
+
+304663277 code: ClearRange param1: 0000000000j param2: 0000000000nrhvkfdmjstonitcacfetcxklqxzjdxmwlqkvcoyyruvbzrvjnshatxzbu
+... (elided)
+```
+Note each mutations is printed with their commit versions, followed by the actual mutation data.
+
 ## Test Workloads
 
 ### `ApiCorrectness.actor.cpp`

@@ -59,6 +59,9 @@ Note each mutations is printed with their commit versions, followed by the actua
 ### `AsyncFileRead.actor.cpp`
 ### `AsyncFileWrite.actor.cpp`
 ### `AtomicOps.actor.cpp`
+
+Atomic operations.
+
 ### `AtomicOpsApiCorrectness.actor.cpp`
 ### `AtomicRestore.actor.cpp`
 ### `AtomicSwitchover.actor.cpp`

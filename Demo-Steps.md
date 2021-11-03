@@ -25,7 +25,7 @@ modify storage server by adding req.shardInfo
 
 Demo limitations
 - 1 SS : 1 team (1 TLog group)
-  1 SS : n teams
+  1 SS : n teams -- needs merge cursor support
 
 - Recruit SS with teamID, and shard info 
   Team can be dynamically assigned
@@ -40,6 +40,9 @@ Proxy
 
 Proxy -> master ReportRawCommittedVersionRequest
 	max()
+
+Note "keySplits" was introduced for demo purpose and predefining splits can become a feature in the future, so that loading data into DB can be faster----without load balancing across storage servers later.
+
 
 ## Seed
 `r -r simulation --crash --logsize 1024MB --knob_tlog_new_interface=1 -f src/foundationdb/tests/ptxn/CycleTest.toml -s 100 -b off`

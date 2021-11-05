@@ -51,6 +51,11 @@ beginVersion:318765213 endVersion:338765213 blockSize:1048576 filename:logs/0000
 ```
 Note each mutations is printed with their commit versions, followed by the actual mutation data.
 
+### Gocha's
+
+`BinaryReader` returned objects share the `Arena` created insider the `BinaryReader` object, which means the lifetime of the returned objects can't exceed the `BinaryReader` object. Be careful about memory corruption issues if the `BinaryReader` object goes out of scope.
+
+
 ## Test Workloads
 
 ### `ApiCorrectness.actor.cpp`

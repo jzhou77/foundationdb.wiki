@@ -53,11 +53,11 @@ Note each mutations is printed with their commit versions, followed by the actua
 
 ### Gocha's
 
-`BinaryReader` returned objects share the `Arena` created insider the `BinaryReader` object, which means the lifetime of the returned objects can't exceed the `BinaryReader` object. Be careful about memory corruption issues if the `BinaryReader` object goes out of scope.
+* `BinaryReader` returned objects share the `Arena` created insider the `BinaryReader` object, which means the lifetime of the returned objects can't exceed the `BinaryReader` object. Be careful about memory corruption issues if the `BinaryReader` object goes out of scope.
 
-ASAN/TSAN/UBSAN tests may succeed on one compiler but fail on another.
+* ASAN/TSAN/UBSAN tests may succeed on one compiler but fail on another.
 
-Set [_GLIBCXX_DEBUG](https://gcc.gnu.org/onlinedocs/libstdc++/manual/debug_mode_using.html) to debug STL related issue.
+* Set [_GLIBCXX_DEBUG](https://gcc.gnu.org/onlinedocs/libstdc++/manual/debug_mode_using.html) to debug STL related issue.
 
 ## Sample Debug Sessions
 

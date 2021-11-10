@@ -61,7 +61,7 @@ Note each mutations is printed with their commit versions, followed by the actua
 
 ## Sample Debug Sessions
 
-### Backup failure (data corruption) in VV
+### Sample 1: Backup failure (data corruption) in VV
 
 * Branch: `version-vector-prototype`
 * Commit: `44fe89333`

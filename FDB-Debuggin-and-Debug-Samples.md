@@ -183,3 +183,53 @@ Thus, VV is not update to date. Further investigation showed there is a recovery
 ```
 
 Added more instrumentation and what happened seems to be: A client has a VV cache of `[{0:1,841885664} maxversion: 841885664]`; client issues a transaction commits at `841905696`. There is a recovery. The client got `Delta=[ maxversion: -1]` back. Client issues a read at `946662688`, which uses the cached version `841885664 < 841905696`, thus reading corrupted data. The client side code didn't know there is a recovery, thus kept using the cache from older master, which caused this problem. The fix is to [reset client side cache once a new master is used](https://github.com/apple/foundationdb/pull/5942/commits/6540bef9ee5090f24c418da739719f188f02bf60).
+
+
+### Sample 3: VV failure `DeliveredToNotAssigned` assertion failure at SS
+
+* commit: `a8ba9bd02`
+* patch: `init( PROXY_USE_RESOLVER_PRIVATE_MUTATIONS, true );`
+* seed: `-r simulation --crash --logsize 1024MB -f ./foundationdb/tests/slow/ApiCorrectness.toml -s 809470518 -b on`
+* Failure: `DeliveredToNotAssigned ID=0000000000000000 Version=184396025 Mutation=code: SetValue param1: \xff/moveKeysLock/Write param2: \x15\x1d\xc0%\x06\xb2\xa3)\x96[{*\x8b\xd5\x17\x1c`
+* DB configuration is single: `new backup_worker_enabled:=1 log_routers:=4 log_spill:=2 log_version:=6 perpetual_storage_wiggle:=0 single remote_triple memory-2 storage_migration_type=disabled tss_count:=1 usable_regions:=2 tss_storage_engine:=1 regions=[{"datacenters":[{"id":"0","priority":2},{"id":"2","priority":1,"satellite":1,"satellite_logs":5}],"satellite_redundancy_mode":"one_satellite_double"},{"datacenters":[{"id":"1","priority":1},{"id":"3","priority":1,"satellite":1}],"satellite_redundancy_mode":"one_satellite_double"}]`
+
+Failed SS ID=eccf72642c631fe9 and Tag="0:0".
+
+The failure `DeliveredToNotAssigned` means the SS received a mutation that it is not responsible for. So we need to look at shard ranges on the SS and see how they are moved. The shard movement is through MoveKey operations.
+Since the failed key is `\xff/moveKeysLock/Write`, naturally we'll enable mutation tracking for this key.
+
+By going through log with more instrumentation on source and destination of MoveKey operations, we can
+find that there is a shard movement before:
+
+`Time="117.703077" DateTime="2021-11-10T18:34:37Z" Type="RelocateShard_FinishMoveKeysWaitDurable" Machine="2.0.1.0:1" ID="9da64b1d90b87835" EndPair="3aac5b0622bfae4e" ReadyServers="2" ReadyTSS="1" SRCs="36486523b7b50a46,b0ecc74478ea7330,c201743d86431db5,eccf72642c631fe9" DESTs="36486523b7b50a46,c201743d86431db5"`
+
+This is the final transaction, i.e., `FinishMoveKey`. At Resolver, `0:0` no longer responsible for range `[0000000002zu, \xff\xff)`
+and the range is moved to `0:1`.
+
+```
+117.720628 SendingPrivatized_Span ID=8fe8fb3abf0743cd Span=0000000000000000
+117.720628 SendingPrivateMutation ID=8fe8fb3abf0743cd Original=code: SetValue param1: \xff/serverKeys/\xe9\x1fc,dr\xcf\xec?3\\8\xab\x82\xe6\x13/0000000002zu param2:  Privatized=code: SetValue param1: \xff\xff/serverKeys/\xe9\x1fc,dr\xcf\xec?3\\8\xab\x82\xe6\x13/0000000002zu param2:  Server=eccf72642c631fe9 TagKey=\xff/serverTag/\xe9\x1fc,dr\xcf\xec?3\\8\xab\x82\xe6\x13 Tag=0:0
+117.720628 SendingPrivatized_Span ID=8fe8fb3abf0743cd Span=0000000000000000
+117.720628 SendingPrivateMutation ID=8fe8fb3abf0743cd Original=code: SetValue param1: \xff/serverKeys/\xe9\x1fc,dr\xcf\xec?3\\8\xab\x82\xe6\x13/\xff\xff param2:  Privatized=code: SetValue param1: \xff\xff/serverKeys/\xe9\x1fc,dr\xcf\xec?3\\8\xab\x82\xe6\x13/\xff\xff param2:  Server=eccf72642c631fe9 TagKey=\xff/serverTag/\xe9\x1fc,dr\xcf\xec?3\\8\xab\x82\xe6\x13 Tag=0:0
+```
+
+More instrumentation confirmed the transaction committed: `117.921585 MKIRDone ID=c5bcfd554ae74b5a ReadVersion=181974393 CommitVersion=182968702 Range=Begin:0000000002zuEnd:\\xff\\xff` and SS applied this mutation:
+`119.844811 SSPrivateMutation ID=eccf72642c631fe9 Mutation=code: SetValue param1: \xff\xff/serverKeys/\xe9\x1fc,dr\xcf\xec?3\\8\xab\x82\xe6\x13/0000000002zu param2:  Version=182968702`.
+
+Shard has been moved to DESTs `0:1,1:1`. And next MoveKey lock write is sent to SS `0:1`, so CP tags the mutation correctly:
+
+`"117.722621" DateTime="2021-11-10T18:34:37Z" Type="MutationTracking" Machine="2.0.1.2:1" ID="84ae49626c5ed171" Label="MoveKey" At="ProxyCommit" Version="182968702" Mutation="code: SetValue param1: \xff/moveKeysLock/Write param2: \\\xf0\x05t\xd23\x0c\xbb\xb3\xfe'\xd3\x97\xad\x15g" To="0:1,1:1"`
+
+Another move key starts for range `[0000000001z, 0000000002zu)`:
+```
+119.089702 RelocateShardHasDestination ID=22e7af88890c7882 PairId=3e16733cbbb3e507 KeyBegin=0000000001z KeyEnd=0000000002zu SourceServers=b0ecc74478ea7330,eccf72642c631fe9 DestinationTeam=36486523b7b50a46,c201743d86431db5 ExtraIds=[no items]
+119.135619 MKIRStartMK ID=3e16733cbbb3e507 ReadVersion=182968702 VV=[{0:0,182454221}{1:1,182968702}{1:0,182454221}{0:1,182968702}{1:2,182368775} maxversion: 182968702] Range=Begin:0000000001zEnd:0000000002zu EndKey=0000000002zu
+```
+
+Look closely, we found that the VV has `{0:0,182454221}`, which has wrong version, `182454221 != 182968702`,
+because the previous move has written to `0:0` at `182968702`.
+
+Now we have a breakthrough! The problem is the version vector: we instrumented master at version `182968702`
+and confirmed that tag `0:0` is not in the written tags sent from the commit proxy. So this is the problem.
+By examining code, we noticed the private mutation generated on the Resolver, but their tags are not sent back
+to commit proxies, thus their tags are not updated. The fix is in [PR 5960](https://github.com/apple/foundationdb/pull/5960).

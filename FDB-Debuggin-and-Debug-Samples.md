@@ -2,6 +2,8 @@
 
 ### Look for Severity 40 Events
 
+E.g., `cmr | s40`. This is assuming you have installed some bash functions from [here](https://github.com/jzhou77/foundationdb/wiki/My-src-.bashrc.local-file).
+
 ### `debugTransaction`
 
 This is useful to track how a transaction is processed from client, i.e., NativeAPI, to server processes (e.g., proxy, tlog, and storage servers).

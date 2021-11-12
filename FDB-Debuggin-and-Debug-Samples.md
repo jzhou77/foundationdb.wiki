@@ -146,7 +146,7 @@ The reason of the wrong VV is because proxy doesn't count backup mutations. See 
 
 ### Sample 2: VV data corruption with `CausalConsistencyError`
 
-* commit: `b4ed47053`
+* commit: [b4ed47053](https://github.com/apple/foundationdb/commit/b4ed47053bc2f55ccd14c3afb2265324f6857724)
 * patch: `init( PROXY_USE_RESOLVER_PRIVATE_MUTATIONS, true );`
 * Seed: `-r simulation --crash --logsize 1024MB -f ./foundationdb/tests/fast/SwizzledRollbackSideband.toml -s 243572583 -b on`
 * Compiler: `Clang`
@@ -187,7 +187,7 @@ Added more instrumentation and what happened seems to be: A client has a VV cach
 
 ### Sample 3: VV failure `DeliveredToNotAssigned` assertion failure at SS
 
-* commit: `a8ba9bd02`
+* commit: [a8ba9bd02](https://github.com/apple/foundationdb/commit/a8ba9bd021ba8a05c35221c7b9b5581eb52dce72)
 * patch: `init( PROXY_USE_RESOLVER_PRIVATE_MUTATIONS, true );`
 * seed: `-r simulation --crash --logsize 1024MB -f ./foundationdb/tests/slow/ApiCorrectness.toml -s 809470518 -b on`
 * Failure: `DeliveredToNotAssigned ID=0000000000000000 Version=184396025 Mutation=code: SetValue param1: \xff/moveKeysLock/Write param2: \x15\x1d\xc0%\x06\xb2\xa3)\x96[{*\x8b\xd5\x17\x1c`

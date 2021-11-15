@@ -19,6 +19,9 @@ This is useful to tracking mutations of a specific version or a specific key (ra
 
 To enable this, change `MUTATION_TRACKING_ENABLED` to `1` and in `MutationTracking.h` and modify `MutationTracking.cpp` with the version or key (range). Then look for `MutationTracking` in trace events.
 
+### `debugRandom`
+
+
 ### Add More Trace Events
 
 Adding trace events if better than `std::cout`, for additional information of simulation time and role. The trace log is also easier for repeated search/grep operations.

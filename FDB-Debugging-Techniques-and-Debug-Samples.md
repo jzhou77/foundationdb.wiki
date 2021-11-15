@@ -21,6 +21,7 @@ To enable this, change `MUTATION_TRACKING_ENABLED` to `1` and in `MutationTracki
 
 ### `debugRandom`
 
+When debugging, we can use `debugRandom()` just like `deterministicRandom()` to generate random numbers, which would not change the random sequence of the existing `deterministicRandom()`.
 
 ### Add More Trace Events
 

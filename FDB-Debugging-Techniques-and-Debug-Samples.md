@@ -4,6 +4,16 @@
 
 E.g., `cmr | s40`. This is assuming you have installed some bash functions from [here](https://github.com/jzhou77/foundationdb/wiki/My-src-.bashrc.local-file).
 
+### Keep in mind that time is deterministic
+
+One very basic but very powerful property of the simulator is that time is simulated as well, and it is deterministic. This allows us to do a lot of interesting things:
+
+* We can change the behavior after a certain point in time. For example in order to verify that a bug was fixed we could keep the old behavior right until the bug would happen and then switch to the new behavior.
+* We can add code to make a test crash after some time has passed (this is useful for timeout tests where we don't want to wait on the test to finish)
+* We can add additional tracing just during a critical time period.
+* ...
+
+
 ### `debugTransaction`
 
 This is useful to track how a transaction is processed from client, i.e., NativeAPI, to server processes (e.g., proxy, tlog, and storage servers).

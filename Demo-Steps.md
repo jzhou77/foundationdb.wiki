@@ -1,4 +1,4 @@
-Demo Steps
+## Demo Steps
 
 TOML -> shards (PR #4843)
 
@@ -23,9 +23,10 @@ storageServer() adds req.storageTeamId and req.shardInfo
 modify storage server by adding req.shardInfo
 
 
-Demo limitations
+## Demo limitations
 - 1 SS : 1 team (1 TLog group)
-  1 SS : n teams -- needs merge cursor support
+  * SS tag is mapped to a team at `ApplyMetadataMutation`: [git commit](https://github.com/apple/foundationdb/commit/5baf17ebe9f532734a32973b26e546d4ad036629)
+  * 1 SS : n teams -- needs merge cursor support
 
 - Recruit SS with teamID, and shard info 
   Team can be dynamically assigned

@@ -24,6 +24,10 @@ modify storage server by adding req.shardInfo
 
 
 ## Demo limitations
+- Proxy broadcasts to all TLog groups due to private mutations
+  * Move private mutation generation to Resolvers [PR 5969](https://github.com/apple/foundationdb/pull/5969)
+  * Assign private mutations to TLog groups and track group versions at Resolvers. Then sending these private mutations to commit proxies along with TLogGroup's Previous Commit Versions (TPCVs). Note if there are shard changes, then we fall back to broadcast, because proxy's pre-computed (before resolution) TLog Group set is no longer accurate.
+
 - 1 SS : 1 team (1 TLog group)
   * SS tag is mapped to a team at `ApplyMetadataMutation`: [git commit](https://github.com/apple/foundationdb/commit/5baf17ebe9f532734a32973b26e546d4ad036629)
   * 1 SS : n teams -- needs merge cursor support

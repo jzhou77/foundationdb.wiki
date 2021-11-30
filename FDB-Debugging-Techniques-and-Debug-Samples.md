@@ -73,6 +73,8 @@ Note each mutations is printed with their commit versions, followed by the actua
 
 * ASAN/TSAN/UBSAN tests may succeed on one compiler but fail on another.
 
+* Valgrind build. Enable cmake option `USE_VALGRIND=ON`.
+
 * Set [_GLIBCXX_DEBUG](https://gcc.gnu.org/onlinedocs/libstdc++/manual/debug_mode_using.html) to debug STL related issue.
 
 ## Sample Debug Sessions

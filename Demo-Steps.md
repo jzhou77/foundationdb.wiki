@@ -1,3 +1,27 @@
+## Reenable DD
+
+Status:
+We have added split points to the test TOML file to specify shards. When DB starts at the first generation, the master recruits each storage server for a unique team and we have disabled DD from creating new teams or moving shards. The one SS per team is due a limitation that a SS can only peek one team (mapped to one TLog group).
+
+Goal: reenable DD, starts DB without split points
+With split points, we are assigning a shard to one SS, not respecting the replication factor.
+
+Dependency:
+* SS supports peeking from multiple teams
+* The transaction system needs to handle adding a new team and removing an old team. 
+  1. Adding a new team: Proxy assigns the new team to a new tlog group, and should notify tlogs in that groups.
+  2. Removing an old team: similarly, proxy should notify the TLogs of the corresponding group, and the notification can be done by adding information to `TLogCommit` Messages.
+* SS becomes aware of such team assignment changes, which are private mutations delivered by a special team that only contains this SS.
+
+Broadcast vs. Unicast, controlled by knob `TLOG_NEW_INTERFACE`:
+* Merge cursor supports broadcast, i.e., each version is sent all TLog groups
+* Merge cursor supports unicast: `TLogCommit` message needs to include information about how many teams each SS expects for a version
+
+Remove split points in TOML file:
+* Master recruits an initial team, DD creates more teams
+* Create special team for each SS (can't use `UID(0, 0)` as teamID), which could be mapped from the SS tag
+
+
 ## Demo Steps
 
 TOML -> shards (PR #4843)

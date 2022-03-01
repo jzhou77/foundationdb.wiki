@@ -35,3 +35,11 @@ It seems the problem is at:
 
 MAX_READ_TRANSACTION_LIFE_VERSIONS is set to 100000 in this test (from the trace file: "max_read_transaction_life_versions" Value="100000")
 ConsistencyCheck is doing reads the storage servers keep receiving empty commit versions and advance their oldestVersion to (empty-commit-version-number - 100000), which happens to be greater than the read version of the transaction, and so the transaction receives transaction_too_old error (thrown by waitForVersion() on a storage server), the transaction failed and ConsistencyCheck retry. This keeps repeating.
+
+
+## Unseed mismatch
+`-r simulation --crash --logsize 1024MB -f ./foundationdb/tests/slow/SharedBackupCorrectness.toml -s 100688279 -b on`
+
+20140
+92342
+

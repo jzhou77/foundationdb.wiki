@@ -38,8 +38,13 @@ ConsistencyCheck is doing reads the storage servers keep receiving empty commit 
 
 
 ## Unseed mismatch
+Change knob `MAX_READ_TRANSACTION_LIFE_VERSIONS ` to 500k, 20220301-043111-jzhou-69f606f4acbd96c3 has one error of unseed mismatch
+
 `-r simulation --crash --logsize 1024MB -f ./foundationdb/tests/slow/SharedBackupCorrectness.toml -s 100688279 -b on`
 
 20140
 92342
 
+## Enable Unicast
+
+20220301-174003-jzhou-4d930e776be61254 passed. Probably because the dirty read is very hard to reproduce in correctness.

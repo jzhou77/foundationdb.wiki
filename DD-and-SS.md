@@ -1,3 +1,5 @@
+A storage server persists its storage server interface in `\xff/serverList/` when starting up, and DD scans that part of the keyspace to read the set of old storage servers when it starts up (and periodically re-scans it in case too)
+
 ## `updateStorage()` persists data to disks
 
 ## byteSample

@@ -33,6 +33,17 @@ on SS, after the fetch, need to wait MVCC (5s) to persist data.
 
 FetchInjectionInfo: a fetched shard needs to be injected. `update()` vanilla batch, `fk.send(&fii)` injects the rest of `fetchKeys()`, i.e., adding `batch` data to the beginning of the version data.
 
+`AddingShard` phase transitions, done by `fetchKeys()` actor (i.e., `AddingShard::fetchClient`):
+* `WaitPrevious`
+* `Fetching`: fetches data before fetchVersion and write it to storage, then let updater know it is ready to update the deferred updates
+* `Waiting`: sends updater the deferred updates, and wait until they are durable.
+* The shard's state is changed from adding to readWrite then.
+
+During the Fetching phase, `AddingShard::updates` saves newer mutations whose version is greater or equal to fetchClient's
+`fetchVersion`, while the shard is still busy catching up with fetchClient. It applies these updates after fetching completes.
+
+`ShardInfo`: A shard has 3 mutual exclusive states: adding, readWrite and notAssigned.
+
 ### Step 2: `waitForShardReady()`
 
 ### Step 3: `finishMoveKeys()`: wait shard readable,

@@ -12,19 +12,40 @@ In `repairDeadDatacenter()`, the first ChangeConfig finished. But the recovery o
 
 -r simulation --crash --logsize 1024MB -f ./foundationdb/tests/fast/KillRegionCycle.toml -s 343565765 -b on
 
+The machine was killed and thus QuietDatabase can't reach the Worker 2.0.1.1:1.
+
+```
+517.016568 KillMachineProcess ID=0000000000000000 KillType=0 Process=name: Server address: 2.0.1.1:1 zone: ee2ab9a490f3c19bbe10203fe03c0e66 datahall: 0 class: storage excluded: 0 cleared: 0 StartingClass=storage Failed=0 Excluded=0 Cleared=0 Rebooting=0 TS 
+517.016568 FailMachine ID=0000000000000000 Name=Server Address=2.0.1.1:1 ZoneId=ee2ab9a490f3c19bbe10203fe03c0e66 Process=name: Server address: 2.0.1.1:1 zone: ee2ab9a490f3c19bbe10203fe03c0e66 datahall: 0 class: storage excluded: 0 cleared: 0 Rebooting=0 Protected=0 Backtrace=addr2line -e fdbserver.debug -p -C -f -i 0x32f1ab9 0x31d2683 0x31a54b3 0x31a7a06 0x25d4608 0x25d694a 0x1035748 0x31d0936 0x31d0774 0x31d03f4 0x31d07c2 0x31d0e8c 0x1035748 0x32a0c16 0x3290fad 0x31a1ddf 0x188d495 0x7f8f6bdfe555 TS 
+
+543.357291 QuietDatabaseWorker ID=0000000000000000 Addr=2.3.1.1:1 TS 
+543.357291 QuietDatabaseWorker ID=0000000000000000 Addr=2.1.1.0:1 TS 
+543.357291 QuietDatabaseWorker ID=0000000000000000 Addr=2.5.1.1:1 TS 
+543.357291 QuietDatabaseWorker ID=0000000000000000 Addr=2.5.1.0:1 TS 
+543.357291 QuietDatabaseWorker ID=0000000000000000 Addr=3.4.3.1:1 TS 
+543.357291 QuietDatabaseWorker ID=0000000000000000 Addr=3.4.3.6:1 TS 
+543.357291 QuietDatabaseWorker ID=0000000000000000 Addr=3.4.3.4:1 TS 
+543.357291 QuietDatabaseWorker ID=0000000000000000 Addr=3.4.3.2:1 TS 
+543.357291 QuietDatabaseWorker ID=0000000000000000 Addr=3.4.3.5:1 TS 
+543.357291 QuietDatabaseWorker ID=0000000000000000 Addr=2.4.1.1:1 TS 
+543.357291 QuietDatabaseWorker ID=0000000000000000 Addr=2.1.1.1:1 TS 
+543.357291 QuietDatabaseWorker ID=0000000000000000 Addr=2.3.1.0:1 TS 
+543.357291 QuietDatabaseWorker ID=0000000000000000 Addr=3.4.3.3:1 TS 
+543.357291 QuietDatabaseWorker ID=0000000000000000 Addr=3.4.3.7:1 TS 
 543.357291 QuietDatabaseFailure ID=0000000000000000 Reason=Could not find worker for storage server SS=c70f451fa0d30ea4 TS 
 543.357291 QuietDatabaseConsistencyCheckStartError ID=0000000000000000 Error=attribute_not_found ErrorDescription=Attribute not found ErrorCode=2014 TS 
 543.357291 QuietDatabaseConsistencyCheckStartRetry ID=0000000000000000 Error=attribute_not_found ErrorDescription=Attribute not found ErrorCode=2014 NotReady0=storageQueueSize TS 
 ...
 20533.496186 QuietDatabaseFailure ID=0000000000000000 Reason=Could not find worker for storage server SS=c70f451fa0d30ea4 TS 
 20533.496186 QuietDatabaseConsistencyCheckStartError ID=0000000000000000 Error=attribute_not_found ErrorDescription=Attribute not found ErrorCode=2014 TS 
-20533.496186 QuietDatabaseConsistencyCheckStartRetry ID=0000000000000000 Error=attribute_not_found ErrorDescription=Attribute not found ErrorCode=2014 NotReady0=storageQue
-ueSize TS 
+20533.496186 QuietDatabaseConsistencyCheckStartRetry ID=0000000000000000 Error=attribute_not_found ErrorDescription=Attribute not found ErrorCode=2014 NotReady0=storageQueueSize TS 
+```
 
 11.999627 Role ID=c70f451fa0d30ea4  Machine="2.0.1.1:1" As=StorageServer Transition=Begin Origination=Recruited OnWorker=172fee3d8abd0df9 IsTSS=0 StorageEngine=ssd-2 SS  
 
 514.274568 Last `StorageMetrics` event.
 
+```
 504.148461 2.0.1.0:1 ID=9c32fad3248da583 12 all_logs_recruited 
 521.035861 2.1.1.0:1 ID=5f4ac01671b8c109 0 reading_coordinated_state 
 521.036061 2.1.1.0:1 ID=5f4ac01671b8c109 1 locking_coordinated_state  TLogs=2 ActiveGenerations=4 MyRecoveryCount=16 ForceRecovery=0
@@ -38,6 +59,9 @@ ueSize TS
 526.045599 2.1.1.0:1 ID=282524297a0788b3 11 accepting_commits  StoreType=ssd-2 RecoveryDuration=0.0394102
 526.098814 2.1.1.0:1 ID=282524297a0788b3 12 all_logs_recruited 
 535.051277 2.1.1.0:1 ID=282524297a0788b3 14 fully_recovered  FullyRecoveredAtVersion=-1 ClusterId=a10b741ac53f2775
+```
+
+FullyRecoveredAtVersion=-1 looks suspicious.
 
 
 ## Assertion failure at NativeAPI.actor.cpp Line=230

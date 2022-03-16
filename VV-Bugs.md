@@ -12,6 +12,7 @@ In `repairDeadDatacenter()`, the first ChangeConfig finished. But the recovery o
 
 -r simulation --crash --logsize 1024MB -f ./foundationdb/tests/fast/KillRegionCycle.toml -s 343565765 -b on
 
+The workload kills the primary region, and DB starts with `usable_regions:1` on the originally remote region. The test timeout because QuietDatabase tries to getMaxStorageServerQueueSize from SS in the killed region
 The machine was killed and thus QuietDatabase can't reach the Worker 2.0.1.1:1.
 
 ```

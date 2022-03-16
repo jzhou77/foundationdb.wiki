@@ -12,6 +12,33 @@ In `repairDeadDatacenter()`, the first ChangeConfig finished. But the recovery o
 
 -r simulation --crash --logsize 1024MB -f ./foundationdb/tests/fast/KillRegionCycle.toml -s 343565765 -b on
 
+543.357291 QuietDatabaseFailure ID=0000000000000000 Reason=Could not find worker for storage server SS=c70f451fa0d30ea4 TS 
+543.357291 QuietDatabaseConsistencyCheckStartError ID=0000000000000000 Error=attribute_not_found ErrorDescription=Attribute not found ErrorCode=2014 TS 
+543.357291 QuietDatabaseConsistencyCheckStartRetry ID=0000000000000000 Error=attribute_not_found ErrorDescription=Attribute not found ErrorCode=2014 NotReady0=storageQueueSize TS 
+...
+20533.496186 QuietDatabaseFailure ID=0000000000000000 Reason=Could not find worker for storage server SS=c70f451fa0d30ea4 TS 
+20533.496186 QuietDatabaseConsistencyCheckStartError ID=0000000000000000 Error=attribute_not_found ErrorDescription=Attribute not found ErrorCode=2014 TS 
+20533.496186 QuietDatabaseConsistencyCheckStartRetry ID=0000000000000000 Error=attribute_not_found ErrorDescription=Attribute not found ErrorCode=2014 NotReady0=storageQue
+ueSize TS 
+
+11.999627 Role ID=c70f451fa0d30ea4  Machine="2.0.1.1:1" As=StorageServer Transition=Begin Origination=Recruited OnWorker=172fee3d8abd0df9 IsTSS=0 StorageEngine=ssd-2 SS  
+
+514.274568 Last `StorageMetrics` event.
+
+504.148461 2.0.1.0:1 ID=9c32fad3248da583 12 all_logs_recruited 
+521.035861 2.1.1.0:1 ID=5f4ac01671b8c109 0 reading_coordinated_state 
+521.036061 2.1.1.0:1 ID=5f4ac01671b8c109 1 locking_coordinated_state  TLogs=2 ActiveGenerations=4 MyRecoveryCount=16 ForceRecovery=0
+526.006188 2.1.1.0:1 ID=282524297a0788b3 0 reading_coordinated_state 
+526.006388 2.1.1.0:1 ID=282524297a0788b3 1 locking_coordinated_state  TLogs=2 ActiveGenerations=4 MyRecoveryCount=17 ForceRecovery=1
+526.013814 2.1.1.0:1 ID=282524297a0788b3 3 reading_transaction_system_state 
+526.020392 2.1.1.0:1 ID=282524297a0788b3 7 recruiting_transaction_servers  Conf={"backup_worker_enabled":0,"log_spill":2,"log_version":7,"logs":3,"perpetual_storage_wiggle":0,"perpetual_storage_wiggle_locality":"data_hall:3","redundancy_mode":"single","regions":[{"datacenters":[{"id":"1","priority":1},{"id":"3","priority":1,"satellite":1,"satellite_logs":4},{"id":"5","priority":1,"satellite":1,"satellite_logs":6}]},{"datacenters":[{"id":"0","priority":-1},{"id":"2","priority":1,"satellite":1},{"id":"4","priority":1,"satellite":1,"satellite_logs":3}],"satellite_logs":4}... RequiredCommitProxies=1 RequiredGrvProxies=1 RequiredResolvers=1
+526.020392 2.1.1.0:1 ID=282524297a0788b3 8 initializing_transaction_servers  CommitProxies=2 GrvProxies=1 TLogs=2 Resolvers=1 SatelliteTLogs=0 OldLogRouters=1 StorageServers=0 BackupWorkers=0 PrimaryDcIds=1 RemoteDcIds=0
+526.030265 2.1.1.0:1 ID=282524297a0788b3 9 recovery_transaction  PrimaryLocality=-1 DcId=1 ClusterId=a10b741ac53f2775
+526.045199 2.1.1.0:1 ID=282524297a0788b3 10 writing_coordinated_state  TLogList=0: deee4e8847f592e9e9fe79123f4655c6, b4ff06e4416a12093266f19033babc0a 
+526.045599 2.1.1.0:1 ID=282524297a0788b3 11 accepting_commits  StoreType=ssd-2 RecoveryDuration=0.0394102
+526.098814 2.1.1.0:1 ID=282524297a0788b3 12 all_logs_recruited 
+535.051277 2.1.1.0:1 ID=282524297a0788b3 14 fully_recovered  FullyRecoveredAtVersion=-1 ClusterId=a10b741ac53f2775
+
 
 ## Assertion failure at NativeAPI.actor.cpp Line=230
 

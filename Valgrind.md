@@ -11,7 +11,7 @@
 
 Setting the environment variable `FDB_VALGRIND_PRECISE` will make valgrind slower but more precise with how it tracks Arena's and FastAlloc.
 
-`FDB_VALGRIND_PRECISE=1 valgrind --track-origins=yes ./build_output/bin/fdbserver -r simulation --crash --logsize 1024MB -f ./foundationdb/tests/fast/ConfigureLocked.toml -s 93093841 -b on`
+`FDB_VALGRIND_PRECISE=1 valgrind --track-origins=yes ./cbuild_output/bin/fdbdecode -r file:///root/backup-1970-01-01-00-01-19.684900/ --hex_prefix "\\x15\\x08\\x18\\x0bF\\x7f\\x2d\\x17\\x15\\x20\\x0f\\x00"`
 
 
 ## ASAN

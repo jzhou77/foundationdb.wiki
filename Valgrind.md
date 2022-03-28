@@ -20,3 +20,5 @@ For a `heap-use-after-free` and not `use-of-uninitialized-memory` error, ASAN ca
 
 `cmake -S ${HOME}/src/foundationdb -B ${HOME}/asan_build_output -D USE_CCACHE=ON -D USE_WERROR=ON -D USE_ASAN=ON -D RocksDB_ROOT=/opt/rocksdb-6.27.3 -G Ninja && ninja -C ${HOME}/asan_build_output -j 80 fdbserver`
 
+
+`ASAN_SYMBOLIZER_PATH=/usr/local/bin/llvm-symbolizer ./asan_build_output/bin/fdbdecode -r file:///root/backup-1970-01-01-00-01-19.684900/ --hex_prefix "\\x15\\x08\\x18\\x0bF\\x7f\\x2d\\x17\\x15\\x20\\x0f\\x00"`

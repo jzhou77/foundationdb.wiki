@@ -1,5 +1,7 @@
 FoundationDB project starts in 2009, when there is not a good async programming framework and memory management library. As a result, FDB invents its own, which has many nuances that may trip you if you are not aware.
 
+The following is assuming you are already familiar with [flow](https://github.com/apple/foundationdb/blob/main/flow/README.md).
+
 ## "Mostly" Single Threaded
 
 The `fdbserver` runs almost everything in a single "network" thread (sometimes called "main" thread in the code). Particularly, all "flow" related stuff, i.e., actors, run on the network thread.
@@ -58,7 +60,7 @@ typename Archive::READER& serializer(Archive& ar, Item& item, Items&... items) {
 }
 ```
 
-The "Reader" calls `load(ar, item)` to deserialize all items, while the "Writer" calls `save(ar, item)` to serialize all data items.
+The "Reader" (e.g., `BinaryReader`, `ObjectReader`, `ArenaReader`) calls `load(ar, item)` to deserialize all items, while the "Writer" (e.g., `BinaryWriter`, `ObjectWriter`) calls `save(ar, item)` to serialize all data items.
 
 Sometimes, we want the serialization and deserialization to behave differently according to the value of data items. For instance, a single key clear `MutationRef` can be compressed by sending only the key once, not twice (`key` and `keyAfter(key)`). To achieve, the `serialize()` function below checks if we are serializing `ar.isSerializing` or deserializing `ar.isDeserializing`:
 

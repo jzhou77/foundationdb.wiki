@@ -19,30 +19,31 @@ Alternatively, you can have `b.dependsOn(a)`, so that `b` also holds references 
 If you are curious about the implementation, here is the explanation:
 
 ```
-// For an arena A, one would expect using B.dependsOn(A) would extent A's lifecycle to B's lifecycle. However this is
-// not quite true. Internally arenas are implemented as linked lists, or
+// For an arena A, one would expect using B.dependsOn(A) would extent A's lifecycle to B's lifecycle.
+// However this is not quite true. Internally arenas are implemented as linked lists, or
 //
 //  A.impl =      ArenaBlock -> ArenaBlock -> ...
 //
-// where each ArenaBlock is a piece of allocated memory managed by reference counting. Applying B.dependsOn(A) would
-// cause B refers to the first ArenaBlock in A, or
+// where each ArenaBlock is a piece of allocated memory managed by reference counting. Applying
+// B.dependsOn(A) would cause B refers to the first ArenaBlock in A, or
 //
 //            B----|
 //                 V
 //  A.impl =      ArenaBlock -> ArenaBlock -> ...
 //
-// so when A destructs, there is still at least one extra reference to the first ArenaBlock, preventing the release of
-// the chained blocks.
+// so when A destructs, there is still at least one extra reference to the first ArenaBlock,
+// preventing the release of the chained blocks.
 // However, when additional memory is requested to A, A will create additional ArenaBlocks (see
-// Arena.cpp:ArenaBlock::create), and the new ArenaBlock might be inserted *prior* to the existing ArenaBlock, i.e.
-//
+// Arena.cpp:ArenaBlock::create), and the new ArenaBlock might be inserted *prior* to the
+// existing ArenaBlock, i.e.
 //                           B----|
 //                                V
 //  A.impl =      ArenaBlock -> ArenaBlock -> ArenaBlock ...
 //                   ^- new created
-// and when A is destructed, the unreferrenced (hereby the first one) will be destructed. This causes B depends on only
-// part of A. The only way to ensure all blocks in A have the same life cycle to B is to let B.dependsOn(A) get called
-// when A is stable, or no extra ArenaBlocks will be created.
+// and when A is destructed, the unreferrenced (hereby the first one) will be destructed.
+// This causes B depends on only part of A. The only way to ensure all blocks in A have
+// the same life cycle to B is to let B.dependsOn(A) get called when A is stable, or no
+// extra ArenaBlocks will be created.
 ```
 
 ## Serialization with FlatBuffers

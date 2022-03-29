@@ -2,14 +2,6 @@ FoundationDB project starts in 2009, when there is not a good async programming 
 
 The following is assuming you are already familiar with [flow](https://github.com/apple/foundationdb/blob/main/flow/README.md).
 
-## "Mostly" Single Threaded
-
-The `fdbserver` runs almost everything in a single "network" thread (sometimes called "main" thread in the code). Particularly, all "flow" related stuff, i.e., actors, run on the network thread.
-
-There are other threads for not so important stuff like profiling, printing stack traces, etc., if you are curious.
-
-TODOs: flow lock, actor's synchronous callback invocation
-
 ## Arena Memory Management
 
 The memory management uses `Arena` abstraction a lot, which owns some memory blocks, typically for `MutationRef`, `VectorRef` these `*Ref` types. For example, a `StringRef` object is usually a pointer and a length to one of the blocks `Arena` owns. Thus, it's very important that the `Arena` is live while accessing these `*Ref` objects.
@@ -154,3 +146,11 @@ MutationRef m;
   }
 // m.param1 now points to invalid memory
 ```
+
+## "Mostly" Single Threaded
+
+The `fdbserver` runs almost everything in a single "network" thread (sometimes called "main" thread in the code). Particularly, all "flow" related stuff, i.e., actors, run on the network thread.
+
+There are other threads for not so important stuff like profiling, printing stack traces, etc., if you are curious.
+
+TODOs: flow lock, actor's synchronous callback invocation

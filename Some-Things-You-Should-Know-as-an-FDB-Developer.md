@@ -8,6 +8,8 @@ The `fdbserver` runs almost everything in a single "network" thread (sometimes c
 
 There are other threads for not so important stuff like profiling, printing stack traces, etc., if you are curious.
 
+TODOs: flow lock, actor's synchronous callback invocation
+
 ## Arena Memory Management
 
 The memory management uses `Arena` abstraction a lot, which owns some memory blocks, typically for `MutationRef`, `VectorRef` these `*Ref` types. For example, a `StringRef` object is usually a pointer and a length to one of the blocks `Arena` owns. Thus, it's very important that the `Arena` is live while accessing these `*Ref` objects.

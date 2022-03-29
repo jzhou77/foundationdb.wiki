@@ -147,6 +147,10 @@ MutationRef m;
 // m.param1 now points to invalid memory
 ```
 
+## Debugging Techniques
+
+See this [doc](https://hackmd.io/@fcfArsh_TF2EoVfmdyhrrQ/HyDLmDeOY).
+
 ## "Mostly" Single Threaded
 
 The `fdbserver` runs almost everything in a single "network" thread (sometimes called "main" thread in the code). Particularly, all "flow" related stuff, i.e., actors, run on the network thread.

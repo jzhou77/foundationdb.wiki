@@ -1,3 +1,100 @@
+## VV merge to main
+
+### 20220331-021512-jzhou-c8671c6b4b13a7c7 at commit e9659b5dd40237272faf096e0f83aa2f1a0b954d, 4 failures:
+- MutationLogReaderCorrectness.toml, Consistency check: Storage server unavailable
+- KillRegionCycle.toml, "Operation timed out" ErrorCode="1004" Reason="Unable to perform consistency check"
+- ConfigureTest.toml, Assertion self-&gt;commitProxies.size() &lt;= self-&gt;configuration.getDesiredCommitProxies() failed
+- restarting/from_7.0.0/SnapCycleRestart-1.txt, timed_out
+
+-r simulation --crash --logsize 1024MB -f ./foundationdb/tests/restarting/from_7.0.0/SnapCycleRestart-1.txt -s 396753356 -b off
+-r simulation --crash --logsize 1024MB -f ./foundationdb/tests/slow/ConfigureTest.toml -s 571850063 -b on
+-r simulation --crash --logsize 1024MB -f ./foundationdb/tests/fast/KillRegionCycle.toml -s 694565167 -b on
+-r simulation --crash --logsize 1024MB -f ./foundationdb/tests/fast/MutationLogReaderCorrectness.toml -s 764761817 -b on
+
+### 20220331-032045-jzhou-8a89cfc448e6dccc, commit 00b57d4cc, 5 failures
+- MutationLogReaderCorrectness.toml, "Consistency check: Key server unavailable
+- MutationLogReaderCorrectness.toml, Consistency check: Storage server unavailable
+- MutationLogReaderCorrectness.toml, "Consistency check: Storage server unavailable"
+- MemoryLifetime.toml， "Consistency check: Key server unavailable"
+- Watches.toml， Consistency check: Key server unavailable
+
+-r simulation --crash --logsize 1024MB -f ./foundationdb/tests/fast/MutationLogReaderCorrectness.toml -s 126497979 -b on
+-r simulation --crash --logsize 1024MB -f ./foundationdb/tests/fast/MutationLogReaderCorrectness.toml -s 985737887 -b on
+-r simulation --crash --logsize 1024MB -f ./foundationdb/tests/fast/MutationLogReaderCorrectness.toml -s 703271462 -b on
+-r simulation --crash --logsize 1024MB -f ./foundationdb/tests/fast/MemoryLifetime.toml -s 748077049 -b on
+-r simulation --crash --logsize 1024MB -f ./foundationdb/tests/fast/Watches.toml -s 966816761 -b on
+
+
+### 20220331-050338-jzhou-a83cacd355e166f6, commit b34f4052c, pass=45229
+- CycleAndLock.toml, "Operation timed out" ErrorCode="1004" Reason="Error checking workload"
+- MemoryLifetime.toml, "Unable to perform consistency check" timeout
+- CycleRollbackClogged.toml, "Unable to perform consistency check"
+- MoveKeysCycle.toml, "Unable to perform consistency check"
+- FastTriggeredWatches.toml, "Unable to perform consistency check"
+- DDBalanceAndRemoveStatus.toml, TryCommitError Severity="40" ErrorKind="Unset" DateTime="2022-03-31T05:32:40Z" Error="stale_version_vector" 
+- LocalRatekeeper.toml, "Consistency check: Key server unavailable"
+- DDBalanceAndRemoveStatus.toml, TryCommitError Severity="40" ErrorKind="Unset" DateTime="2022-03-31T05:39:23Z" Error="stale_version_vector"
+- restarting/from_5.1.7_until_6.3.0/DrUpgradeRestart-1.txt, OldBinary="fdbserver-6.1.11"
+- Sideband.toml, "Unable to perform consistency check"
+
+-r simulation --crash --logsize 1024MB -f ./foundationdb/tests/fast/CycleAndLock.toml -s 177868687 -b on
+-r simulation --crash --logsize 1024MB -f ./foundationdb/tests/fast/MemoryLifetime.toml -s 569598442 -b on
+-r simulation --crash --logsize 1024MB -f ./foundationdb/tests/rare/CycleRollbackClogged.toml -s 71110679 -b on
+-r simulation --crash --logsize 1024MB -f ./foundationdb/tests/fast/MoveKeysCycle.toml -s 737584918 -b on
+-r simulation --crash --logsize 1024MB -f ./foundationdb/tests/slow/FastTriggeredWatches.toml -s 538257192 -b on
+-r simulation --crash --logsize 1024MB -f ./foundationdb/tests/slow/DDBalanceAndRemoveStatus.toml -s 676734407 -b on
+-r simulation --crash --logsize 1024MB -f ./foundationdb/tests/fast/LocalRatekeeper.toml -s 635334347 -b on
+-r simulation --crash --logsize 1024MB -f ./foundationdb/tests/slow/DDBalanceAndRemoveStatus.toml -s 619864410 -b on
+-r simulation --crash --logsize 1024MB -f ./foundationdb/tests/restarting/from_5.1.7_until_6.3.0/DrUpgradeRestart-1.txt -s 859892844 -b on
+-r simulation --crash --logsize 1024MB -f ./foundationdb/tests/restarting/from_5.1.7_until_6.3.0/DrUpgradeRestart-2.txt -s 859892845 -b on
+-r simulation --crash --logsize 1024MB -f ./foundationdb/tests/fast/Sideband.toml -s 781729016 -b on
+
+### 20220331-153338-jzhou-bf9e5cb8f6b7badd, commit cfcf0f152, pass=34710
+Exclude all BlobGranuleVerify* tests
+
+- ddbalance.toml, TryCommitError stale_version_vector
+- ddbalance.toml, TryCommitError stale_version_vector
+- ChangeFeeds.toml, timed_out SetupAndRunError
+- MemoryLifetime.toml, timed_out "Unable to perform consistency check"
+- LocalRatekeeper.toml, "Error checking workload" timed_out
+- SwizzledDdBalance.toml, "Consistency check: Storage server unavailable"
+- CacheTest.toml, "Unable to perform consistency check"
+- DDBalanceAndRemoveStatus.toml, TryCommitError stale_version_vector
+- WriteDuringReadClean.toml, "Consistency check: Storage server unavailable"
+- MemoryLifetime.toml, "Consistency check: Key server unavailable"
+- SwizzledRollbackSideband, "Unable to perform consistency check"
+
+-r simulation --crash --logsize 1024MB -f ./foundationdb/tests/slow/ddbalance.toml -s 935272145 -b on
+-r simulation --crash --logsize 1024MB -f ./foundationdb/tests/slow/ddbalance.toml -s 935272145 -b on
+-r simulation --crash --logsize 1024MB -f ./foundationdb/tests/fast/ChangeFeeds.toml -s 959310315 -b on
+-r simulation --crash --logsize 1024MB -f ./foundationdb/tests/fast/MemoryLifetime.toml -s 767590165 -b on
+-r simulation --crash --logsize 1024MB -f ./foundationdb/tests/fast/LocalRatekeeper.toml -s 906848119 -b on
+-r simulation --crash --logsize 1024MB -f ./foundationdb/tests/slow/SwizzledDdBalance.toml -s 133872915 -b on
+-r simulation --crash --logsize 1024MB -f ./foundationdb/tests/fast/CacheTest.toml -s 74071928 -b on
+-r simulation --crash --logsize 1024MB -f ./foundationdb/tests/slow/DDBalanceAndRemoveStatus.toml -s 670800871 -b on
+-r simulation --crash --logsize 1024MB -f ./foundationdb/tests/fast/WriteDuringReadClean.toml -s 227133419 -b on
+-r simulation --crash --logsize 1024MB -f ./foundationdb/tests/fast/MemoryLifetime.toml -s 436433704 -b on
+-r simulation --crash --logsize 1024MB -f ./foundationdb/tests/fast/SwizzledRollbackSideband.toml -s 505011098 -b on
+
+### 20220331-171404-jzhou-d183b2f2643c333a, commit 4fd414a8e,  pass=28229
+Exclude all BlobGranuleVerify* tests
+
+-r simulation --crash --logsize 1024MB -f ./foundationdb/tests/fast/MutationLogReaderCorrectness.toml -s 724174212 -b off
+-r simulation --crash --logsize 1024MB -f ./foundationdb/tests/fast/TxnStateStoreCycleTest.toml -s 172048999 -b on
+-r simulation --crash --logsize 1024MB -f ./foundationdb/tests/fast/BackupCorrectness.toml -s 236650744 -b on
+-r simulation --crash --logsize 1024MB -f ./foundationdb/tests/slow/ApiCorrectnessSwitchover.toml -s 740867558 -b on
+-r simulation --crash --logsize 1024MB -f ./foundationdb/tests/fast/CloggedSideband.toml -s 529363907 -b on
+-r simulation --crash --logsize 1024MB -f ./foundationdb/tests/slow/SwizzledCycleTest.toml -s 722943714 -b on
+-r simulation --crash --logsize 1024MB -f ./foundationdb/tests/fast/Unreadable.toml -s 199412940 -b on
+-r simulation --crash --logsize 1024MB -f ./foundationdb/tests/fast/Watches.toml -s 233627689 -b on
+-r simulation --crash --logsize 1024MB -f ./foundationdb/tests/fast/KillRegionCycle.toml -s 464781503 -b on
+-r simulation --crash --logsize 1024MB -f ./foundationdb/tests/fast/MutationLogReaderCorrectness.toml -s 793190728 -b on
+
+**Disable VV**
+20220331-174218-jzhou-d102bd86742dcc3f
+BlobGranuleVerify* tests failed a lot.
+
+
 commit 402b463a2 and earlier at fe0c137
 
 ## ConsistencyCheck timeout

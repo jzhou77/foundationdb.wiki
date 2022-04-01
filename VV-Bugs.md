@@ -95,6 +95,14 @@ Exclude all BlobGranuleVerify* tests
 BlobGranuleVerify* tests failed a lot.
 
 
+## BlobGranule bug
+
+--knob_proxy_use_resolver_private_mutations false
+53.694048 SendingPrivatized_ChangeFeed ID=12b8e7fee8cc42f1 M=code: SetValue param1: \xff\xff\x02/feed/@8x\xd0\xbe7\xa8n\x84\xe1\x11\xd1!\x83\x93W param2: \x00\x00\x01q\xb0\x00\xdb\x0f\x00\x00\x00\x00\x01\x00\x00\x00\xff\xff\xff\xff\xff\xff\xff\xff\xff\x00\x00\x00\x00 BK,CC,CD,CP,RV,SS,TL 
+
+
+
+
 commit 402b463a2 and earlier at fe0c137
 
 ## ConsistencyCheck timeout

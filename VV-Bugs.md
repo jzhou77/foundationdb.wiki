@@ -94,6 +94,19 @@ Exclude all BlobGranuleVerify* tests
 20220331-174218-jzhou-d102bd86742dcc3f
 BlobGranuleVerify* tests failed a lot.
 
+## Consistency Check Timeout
+-r simulation --crash --logsize 1024MB -f ./foundationdb/tests/fast/TimeKeeperCorrectness.toml -s 625661473 -b on
+commit: 64d465803
+
+RatekeeperGetSSListError transaction_too_old, which throttles traffic
+
+The `transaction_too_old` comes from `readRange()`, specifically
+`data->storageVersion() > version`
+
+107.423116 VVDebug Machine=[abcd::2:0:1:0]:1 ID=cea5dbef902ea032 CommitVersion=-1 Version=83960984 ReqVersion=83960984 DataOldest=83417393 DataVersion=84561488 StorageVersion=83417393 CD,SS 
+107.423116 VVDebugBeforeReadRange Machine=[abcd::2:0:1:0]:1 ID=cea5dbef902ea032 Version=83960984 DataOldest=83417393 StorageVersion=83417393 DataVersion=84561488 CD,SS 
+107.423116 VVDebugReadRange Machine=[abcd::2:0:1:0]:1 ID=cea5dbef902ea032 Version=83960984 StorageVersion=84461488 CD,SS 
+107.423116 VVDebugErr Machine=[abcd::2:0:1:0]:1 ID=cea5dbef902ea032 Error=transaction_too_old ErrorDescription=Transaction is too old to perform reads or be committed ErrorCode=1007 CD,SS 
 
 ## BlobGranule bug
 

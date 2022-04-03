@@ -160,3 +160,8 @@ The `fdbserver` runs almost everything in a single "network" thread (sometimes c
 There are other threads for not so important stuff like profiling, printing stack traces, etc., if you are curious.
 
 TODOs: flow lock, actor's synchronous callback invocation
+
+## FAQs
+
+* Can a `Reference<X>` be serialized?  In general `Reference<X>` can't be serialized. `serializeReplicationPolicy` gives an example of how a particular `Reference` type can be serialized, but generally it isn't supported or recommended.
+

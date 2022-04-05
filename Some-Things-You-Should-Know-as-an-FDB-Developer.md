@@ -163,5 +163,6 @@ TODOs: flow lock, actor's synchronous callback invocation
 
 ## FAQs
 
-* Can a `Reference<X>` be serialized?  In general `Reference<X>` can't be serialized. `serializeReplicationPolicy` gives an example of how a particular `Reference` type can be serialized, but generally it isn't supported or recommended.
+* **Can a `Reference<X>` be serialized?**  In general `Reference<X>` can't be serialized. `serializeReplicationPolicy` gives an example of how a particular `Reference` type can be serialized, but generally it isn't supported or recommended.
 
+* **What's the difference between request_maybe_delivered and broken_promise. In what situations are they each returned?** It’s two completely different things. The first means that a connection failed while you tried sending a request, i.e., a network issue. The second means that all promises for some future were destroyed. A `broken_promise` is also sent over the network if a `ReplyPromise` is destroyed on the server side, i.e., a logical error not related to network.

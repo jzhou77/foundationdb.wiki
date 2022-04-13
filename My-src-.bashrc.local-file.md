@@ -85,7 +85,12 @@ function s30() {
 # For color/highlight, see https://misc.flogisoft.com/bash/tip_colors_and_formatting
 # Use "less -R" to see formatted output.
 function s() {
-  grep -v Rolled | sed  -e 's/.* Time="//' -e 's/LogGroup="default"//' -e 's|/>||' -e 's/&quot;/"/g' | sed -e 's/" Type="\(.*\)" Machine=".*" ID="\([a-f0-9]*\)"/ \x1b[1m\1\x1b[0m ID=\x1b[91m\2\x1b[0m/' -e 's/  Roles.*//' -e 's/ ThreadID="\([0-9]*\)"//' | cut -f 1,3- -d " " | sed -e 's/"//g'
+     grep -v Rolled | sed -e 's/ Machine="\([0-9:\.a-fA-F]\)*" / /' -e 's/LogGroup="default"//' -e 's/TrackLatestType="Original"//' -e 's|/>||' -e 's/&quot;/"/g' | sed -e 's/.*Time="\([0-9\.\]*\)".*" Type="\(.*\)" ID="\([a-f0-9]*\)"/\x1b[32m\1\x1b[0m \x1b[1m\2\x1b[0m ID=\x1b[91m\3\x1b[0m/' -e 's/  Roles="\([A-Z,]*\)"/ \x1b[34m\1\x1b[0m/' -e 's/ ThreadID="\([0-9]*\)"//' -e 's/"//g'
+}
+
+# filter out unuseful stuff
+function f() {
+    grep -E -v 'Rolled|BuggifySection|Knob|PingLatency|(Transaction|Storage|Cache|LocalConfiguration|TLog|Proxy)Metrics|MachineLoadDetail|Sim2Connection|BusiestWriteTag|SlowSSLoopx100|SQLiteDBCreate|VFSAsync|KVThread|ConnectionKeeper|CoroStop|SQLiteDBDestroy'
 }
 
 # make some target, e.g., m fdbserver
@@ -95,8 +100,8 @@ cmake -S ${HOME}/src/foundationdb -B ${HOME}/build_output -D USE_CCACHE=ON -D US
 
 # Check master recovery state
 function mr() {
-  grep MasterRecoveryState "$@" | grep -v Rolled |\
-  sed -e 's/.* Time="//' -e 's/" Type="MasterRecoveryState" Machine/ m/' -e 's/Status="\([a-z_]*\)"/\1 /' -e 's/StatusCode="\([0-9]*\)"/\1/' -e 's/LogGroup="default" //' -e 's|TrackLatestType="Original" />||' -e 's/DateTime=".*Z m="//' -e 's/"//g'
+  grep MasterRecoveryState "$@" | grep -v Rolled | grep -v ConfigurationMonitor | \
+  sed -e 's/.* Time="//' -e 's/" Type="MasterRecoveryState" Machine/ m/' -e 's/Status="\([a-z_]*\)"/\1 /' -e 's/StatusCode="\([0-9]*\)"/\1/' -e 's/LogGroup="default" //' -e 's|TrackLatestType="Original" />||' -e 's/DateTime=".*Z m="//' -e 's/"//g' -e 's/ ThreadID=.*//' -e 's/&quot;/"/g'
 }
 
 # generate seeds for failed Joshua results

@@ -161,6 +161,10 @@ There are other threads for not so important stuff like profiling, printing stac
 
 TODOs: flow lock, actor's synchronous callback invocation
 
+* `AsyncVar::set()` can be misleading. See https://github.com/apple/foundationdb/pull/6877
+* `Promise.send()` synchronously invokes callbacks. See storage server's FII.
+* backtrace can be inaccurate, use `gdb` to find the precise stack trace
+
 ## FAQs
 
 * **Can a `Reference<X>` be serialized?**  In general `Reference<X>` can't be serialized. `serializeReplicationPolicy` gives an example of how a particular `Reference` type can be serialized, but generally it isn't supported or recommended.

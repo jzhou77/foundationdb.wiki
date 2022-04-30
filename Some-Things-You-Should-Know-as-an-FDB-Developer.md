@@ -172,6 +172,59 @@ And in `extractClientInfo()`, we have code like
 ```
 This looks correct, but is wrong! The reason is that `shrinkProxyList()` modifies the `ni` object, but does not change the `id` field. As a result, even if `ni` has changed, `info->set(ni)` has no effect! This bug has caused infinite retrying GRVs at the client side. Specifically, the version vector feature introduces a change that the client side compares the returned proxy ID with its known set of GRV proxies and will retry GRV if the returned proxy ID is not in the set. Due to the above bug, GRV returned by a proxy is not within the client set, because the change was not applied to the "info". The fix is in [PR #6877](https://github.com/apple/foundationdb/pull/6877).
 
+## `error_code_actor_cancelled` is *not* an Error
+
+Typically in the code, we have:
+```
+try {
+    ...
+} catch (Error& e) {
+	if (e.code() == error_code_actor_cancelled)
+		throw;
+	...
+}
+```
+The idea is that for `actor_cancelled()` error, we should always `throw` to kill the actor.
+This behavior can be different from other errors, which may be caught and then go back to
+the `try` block again.
+
+To understand `actor_cancelled()` error, we need to look at `Future::cancel()`:
+```
+class Future {
+...
+	void cancel() {
+		if (sav)
+			sav->cancel();
+	}
+}
+
+struct SAV : private Callback<T>, FastAllocated<SAV<T>> {
+...
+	virtual void cancel() {}
+}
+```
+Recall that a `Future` object references an actor state. `Future::cancel()` tries
+to cancel the actor, by calling the virtual function `sav->cancel()`.
+Depending on the actual actor implementation, it's `cancel()` function is generated
+code like:
+```
+void cancel() override
+{
+        auto wait_state = this->actor_wait_state;
+        this->actor_wait_state = -1;
+        switch (wait_state) {
+        case 1: this->a_callback_error((ActorCallback< AddMutationActor, 0, Void >*)0, actor_cancelled()); break;
+        case 2: this->a_callback_error((ActorCallback< AddMutationActor, 1, Void >*)0, actor_cancelled()); break;
+        case 3: this->a_callback_error((ActorCallback< AddMutationActor, 2, Void >*)0, actor_cancelled()); break;
+        case 4: this->a_callback_error((ActorCallback< AddMutationActor, 3, Void >*)0, actor_cancelled()); break;
+        }
+}
+```
+It does two things: 1) set the actor state to `-1`, i.e., cancelled state; and
+2) cancel all the callbacks by sending `actor_cancelled()` error. The second part
+is important, which means the code automatically cancels all actors created inside
+this actor, and such cancellation is performed recursively. What a convenience!
+
 ## Debugging Techniques
 
 See this [doc](https://hackmd.io/@fcfArsh_TF2EoVfmdyhrrQ/HyDLmDeOY).

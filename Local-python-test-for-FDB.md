@@ -14,7 +14,9 @@ FDB_NETWORK_OPTION_TRACE_ENABLE="." LD_LIBRARY_PATH=/root/cluster/ python client
 
 pip install foundationdb==7.1.2
 
-``import fdb
+### Client.py
+``
+import fdb
 import os
 import random
 fdb.api_version(710)
@@ -27,3 +29,9 @@ for i in range(100):
     db[key] = val
     assert val == db[key]
 ```
+
+### Create database
+`fdbcli --exec "configure new ssd single`
+
+### Run client
+`FDB_NETWORK_OPTION_TRACE_ENABLE="." LD_LIBRARY_PATH=/root/cluster/ python client.py`

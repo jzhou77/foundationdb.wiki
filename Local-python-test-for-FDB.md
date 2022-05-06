@@ -9,7 +9,7 @@ abc:def@127.0.0.1:4500
 # mkdir -p /root/cluster/data/s1 /root/cluster/log/s1 /root/cluster/data/s2 /root/cluster/log/s2
 
 # ./fdbserver -p auto:4500 -d /root/cluster/data/s1/ -L /root/cluster/log/s1/ &
-# ./fdbserver -p auto:4501-d /root/cluster/data/s2/ -L /root/cluster/log/s2/ &
+# ./fdbserver -p auto:4501 -d /root/cluster/data/s2/ -L /root/cluster/log/s2/ &
 
 FDB_NETWORK_OPTION_TRACE_ENABLE="." LD_LIBRARY_PATH=/root/cluster/ python client.py
 ```
@@ -33,7 +33,7 @@ for i in range(100):
 ```
 
 ### Create database
-`fdbcli --exec "configure new ssd single`
+`fdbcli --exec "configure new ssd single"`
 
 ### Run client
 `FDB_NETWORK_OPTION_TRACE_ENABLE="." LD_LIBRARY_PATH=/root/cluster/ python client.py`

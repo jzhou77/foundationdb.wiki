@@ -1,5 +1,6 @@
 /opt/rh/rh-python38/root/usr/local/lib64/python3.8/site-packages/
 
+```
 # pip install foundationdb==7.1.3
 
 # cat fdb.cluster 
@@ -9,6 +10,7 @@ abc:def@127.0.0.1:4500
 ./fdbserver -p auto:4501-d /root/cluster/data/s2/ -L /root/cluster/log/s2/ &
 
 FDB_NETWORK_OPTION_TRACE_ENABLE="." LD_LIBRARY_PATH=/root/cluster/ python client.py
+```
 
 pip install foundationdb==7.1.2
 

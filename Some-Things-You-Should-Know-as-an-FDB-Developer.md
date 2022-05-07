@@ -264,8 +264,7 @@ There are other threads for not so important stuff like profiling, printing stac
 
 TODOs: flow lock, actor's synchronous callback invocation
 
-* `AsyncVar::set()` can be misleading. See https://github.com/apple/foundationdb/pull/6877
-* `Promise.send()` synchronously invokes callbacks. See storage server's FII.
+* `Promise.send()` synchronously invokes callbacks. See storage server's FII and [PR 6924](https://github.com/apple/foundationdb/pull/6924)
 * backtrace can be inaccurate, use `gdb` to find the precise stack trace
 
 ## FAQs

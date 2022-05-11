@@ -1,7 +1,7 @@
 ## Run `fdb_c_unit_tests`
 /opt/rh/rh-python38/root/usr/bin/python3.8 "/root/src/foundationdb/tests/TestRunner/tmp_cluster.py" "--build-dir" "/root/build_output" "--" "/root/build_output/bin/fdb_c_unit_tests" "@CLUSTER_FILE@" "fdb"
 
-
+## Local manual setup
 /opt/rh/rh-python38/root/usr/local/lib64/python3.8/site-packages/
 
 ```

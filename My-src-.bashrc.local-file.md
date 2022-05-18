@@ -202,6 +202,8 @@ if __name__ == '__main__':
 ```
 
 
-### VS code shortcuts
+### VS code shortcuts on Mac
 
-Ctrl + `: show or hide the Terminal window
+- Ctrl + `: show or hide the Terminal window
+- Cmd+Shift+]: Move to next terminal
+- Cmd+shift+[: Move to previous terminal

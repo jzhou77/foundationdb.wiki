@@ -200,3 +200,8 @@ def main():
 if __name__ == '__main__':
   main()
 ```
+
+
+### VS code shortcuts
+
+Ctrl + `: show or hide the Terminal window

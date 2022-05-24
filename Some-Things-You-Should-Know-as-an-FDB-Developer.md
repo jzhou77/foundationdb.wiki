@@ -266,6 +266,7 @@ TODOs: flow lock, actor's synchronous callback invocation
 
 * `Promise.send()` synchronously invokes callbacks. See storage server's FII and [PR 6924](https://github.com/apple/foundationdb/pull/6924)
 * backtrace can be inaccurate, use `gdb` to find the precise stack trace
+* `holdWhile()` from https://github.com/apple/foundationdb/pull/7230/: keep a non-state object live before passing it to an actor, otherwise the object can be freed when the actor accesses it.
 
 ## FAQs
 

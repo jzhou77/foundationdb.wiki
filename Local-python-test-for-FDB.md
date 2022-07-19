@@ -44,3 +44,15 @@ for i in range(100):
 
 ### Run client
 `FDB_NETWORK_OPTION_TRACE_ENABLE="." LD_LIBRARY_PATH=/root/cluster/ python client.py`
+
+
+## mako with local cluster
+
+```
+../src/foundationdb/tests/loopback_cluster/run_custom_cluster.sh . --knobs "--knob_enable_version_vector=1 --knob_enable_version_vector_tlog_unicast=1 --knob_blocking_peek_timeout=.001 --knob_ratekeeper_print_limit_reason=1 --knob_proxy_use_resolver_private_mutations=1" --stateless_count 4 --stateless_taskset 0xf --logs_count 8 --storage_count 420 --logs_taskset 0xff0 --storage_taskset 0xffff000
+
+LD_LIBRARY_PATH=./lib:$LD_LIBRARY_PATH ./bin/mako -a 710 --cluster=./loopback-cluster/fdb.cluster --mode build --rows 100000 --procs 2 --vallen=2048
+LD_LIBRARY_PATH=./lib:$LD_LIBRARY_PATH ./bin/mako -a 710 --cluster=./loopback-cluster/fdb.cluster --mode run --rows 40 --procs 1 --threads 1 --transaction "g70" --seconds 180 --tps 100
+LD_LIBRARY_PATH=./lib:$LD_LIBRARY_PATH ./bin/mako -a 710 --cluster=./loopback-cluster/fdb.cluster --mode run --rows 40 --procs 1 --threads 1 --transaction "g70" --seconds 180 --tps 100
+LD_LIBRARY_PATH=./lib:$LD_LIBRARY_PATH ./bin/mako -a 710 --cluster=./loopback-cluster/fdb.cluster --mode run --rows 40 --procs 1 --threads 1 --transaction "g70" --seconds 180 --tps 100
+```

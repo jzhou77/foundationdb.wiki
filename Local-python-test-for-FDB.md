@@ -56,3 +56,24 @@ LD_LIBRARY_PATH=./lib:$LD_LIBRARY_PATH ./bin/mako -a 710 --cluster=./loopback-cl
 LD_LIBRARY_PATH=./lib:$LD_LIBRARY_PATH ./bin/mako -a 710 --cluster=./loopback-cluster/fdb.cluster --mode run --rows 40 --procs 1 --threads 1 --transaction "g70" --seconds 180 --tps 100
 LD_LIBRARY_PATH=./lib:$LD_LIBRARY_PATH ./bin/mako -a 710 --cluster=./loopback-cluster/fdb.cluster --mode run --rows 40 --procs 1 --threads 1 --transaction "g70" --seconds 180 --tps 100
 ```
+
+
+## Get Storage Server List for a Key Range
+
+```
+import fdb
+import sys
+
+cluster_file="loopback-cluster/fdb.cluster"
+if len(sys.argv) == 2:
+    cluster_file = sys.argv[1]
+fdb.api_version(710)
+db=fdb.open(cluster_file)
+tr=db.create_transaction()
+tr.options.set_read_system_keys()
+x=list(fdb.locality.get_boundary_keys(db,b'mako\x00',b'mako\xff'))
+start_addresses = [fdb.locality.get_addresses_for_key(tr,k) for k in x[:-1]]
+a=[s.wait() for s in start_addresses]
+for i in range(0,len(a)):
+    print('start key:', x[i], 'address:', a[i])
+```

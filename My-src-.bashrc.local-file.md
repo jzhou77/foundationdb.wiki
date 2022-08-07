@@ -81,21 +81,31 @@ function s30() {
   grep 'Severity="30"' "$@"
 }
 
-# simply an XML output line
+# filter out unuseful stuff
+function f() {
+    grep -E -v 'Rolled|BuggifySection|Knob|PingLatency|(Transaction|Storage|Cache|LocalConfiguration|TLog|Proxy)Metrics|MachineLoadDetail|Sim2Connection|BusiestWriteTag|SlowSSLoopx100|SQLiteDBCreate|VFSAsync|KVThread|ConnectionKeeper|CoroStop|SQLiteDBDestroy|ConfigBroadcasterMetrics'
+}
+
+# simplify an XML output line
 # For color/highlight, see https://misc.flogisoft.com/bash/tip_colors_and_formatting
 # Use "less -R" to see formatted output.
 function s() {
-     grep -v Rolled | sed -e 's/ Machine="\([0-9:\.a-fA-F]\)*" / /' -e 's/LogGroup="default"//' -e 's/TrackLatestType="Original"//' -e 's|/>||' -e 's/&quot;/"/g' | sed -e 's/.*Time="\([0-9\.\]*\)".*" Type="\(.*\)" ID="\([a-f0-9]*\)"/\x1b[32m\1\x1b[0m \x1b[1m\2\x1b[0m ID=\x1b[91m\3\x1b[0m/' -e 's/  Roles="\([A-Z,]*\)"/ \x1b[34m\1\x1b[0m/' -e 's/ ThreadID="\([0-9]*\)"//' -e 's/"//g'
+   grep -v Rolled | sed -e 's/ Machine="\([0-9:\.a-fA-F]\)*" / /' -e 's/LogGroup="default"//' -e 's/TrackLatestType="Original"//' -e 's|/>||' -e 's/&quot;/"/g' | sed -e 's/.*Time="\([0-9\.\]*\)".*" Type="\(.*\)" ID="\([a-f0-9]*\)"/\x1b[32m\1\x1b[0m \x1b[1m\2\x1b[0m ID=\x1b[91m\3\x1b[0m/' -e 's/  Roles="\([A-Z,]*\)"/ \x1b[34m\1\x1b[0m/' -e 's/ ThreadID="\([0-9]*\)"//' -e 's/"//g'
+#  grep -v Rolled | sed  -e 's/.* Time="//' -e 's/LogGroup="default"//' -e 's|/>||' -e 's/&quot;/"/g' | sed -e 's/" Type="\(.*\)" Machine=".*" ID="\([a-f0-9]*\)"/ \x1b[1m\1\x1b[0m ID=\x1b[91m\2\x1b[0m/' -e 's/  Roles.*//' -e 's/ ThreadID="\([0-9]*\)"//' | cut -f 1,3- -d " " | sed -e 's/"//g'
 }
 
-# filter out unuseful stuff
-function f() {
-    grep -E -v 'Rolled|BuggifySection|Knob|PingLatency|(Transaction|Storage|Cache|LocalConfiguration|TLog|Proxy)Metrics|MachineLoadDetail|Sim2Connection|BusiestWriteTag|SlowSSLoopx100|SQLiteDBCreate|VFSAsync|KVThread|ConnectionKeeper|CoroStop|SQLiteDBDestroy'
+# combine filter and simplify
+function fs() {
+   f | s
+}
+
+function sl() {
+   s | less
 }
 
 # make some target, e.g., m fdbserver
 function m() {
-cmake -S ${HOME}/src/foundationdb -B ${HOME}/build_output -D USE_CCACHE=ON -D USE_WERROR=ON -D RocksDB_ROOT=/opt/rocksdb-6.22.1 -G Ninja && ninja -C ${HOME}/build_output -j 84 $@ && /usr/bin/cp -f ${HOME}/build_output/fdbclient/FDBOptions.g.h ${HOME}/src/foundationdb/fdbclient/
+cmake -S ${HOME}/src/foundationdb -B ${HOME}/build_output -D USE_CCACHE=ON -D USE_WERROR=ON -D RocksDB_ROOT=/opt/rocksdb-6.27.3 -G Ninja && ninja -C ${HOME}/build_output -j 84 $@ && /usr/bin/cp -f ${HOME}/build_output/fdbclient/FDBOptions.g.h ${HOME}/src/foundationdb/fdbclient/
 }
 
 # Check master recovery state
@@ -108,6 +118,10 @@ function mr() {
 # You need to have pretty_xml.py in place and chmod +x to it
 function xt() {
 ~/src/pretty_xml.py "$1" | grep RandomSeed | sed -e 's|.*BuggifyEnabled="\([0-1]*\)".*Determinism.*RandomSeed="\([0-9]*\)" .*TestFile=".*tests/\([a-z_A-Z/.0-9-]*\)" .*|-r simulation --crash --logsize 1024MB -f ./foundationdb/tests/\3 -s \2 \1|' | sed -e 's/\(.*\) 1$/\1 -b on/' -e 's/\(.*\) 0$/\1 -b off/'
+}
+
+function v() {
+~/src/pretty_xml.py "$1" | less
 }
 
 function fdbver() {
@@ -163,22 +177,43 @@ function plog() {
   awk '{print $9, $5}' | grep -v .part | grep -v .lnk | sed -e 's/,/ /g' | awk '{print $5, $2, $3, $4, $7}' | sort -n -k1 -k2 -k3
 }
 
+export ROCKS_ROOT=/opt/rocksdb-6.27.3
+# valgrind build
+function val() 
+{ 
+    cmake -S ${HOME}/src/foundationdb -B ${HOME}/build_output -D USE_VALGRIND=ON -D USE_CCACHE=ON -D USE_WERROR=ON -D RocksDB_ROOT=$ROCKS_ROOT -G Ninja && ninja -C ${HOME}/build_output -j 80 $@
+}
+
+# gcc build
 function cmk() 
 { 
-    cmake -S ${HOME}/src/foundationdb -B ${HOME}/build_output -D USE_CCACHE=ON -D USE_WERROR=ON -D RocksDB_ROOT=/opt/rocksdb-6.22.1 -G Ninja && ninja -C ${HOME}/build_output -j 80 $@
+    cmake -S ${HOME}/src/foundationdb -B ${HOME}/build_output -D USE_CCACHE=ON -D USE_WERROR=ON -D RocksDB_ROOT=$ROCKS_ROOT -G Ninja && ninja -C ${HOME}/build_output -j 80 $@
+}
+
+# gperftool build
+function cmkMem() 
+{ 
+    cmake -S ${HOME}/src/foundationdb -B ${HOME}/build_output -DUSE_GPERFTOOLS=1 -D USE_CCACHE=ON -D USE_WERROR=ON -D RocksDB_ROOT=$ROCKS_ROOT -G Ninja && ninja -C ${HOME}/build_output -j 80 $@
 }
 
 function ccmk() {
-  CC=clang CXX=clang++ LD=lld cmake -S ${HOME}/src/foundationdb -B ${HOME}/cbuild_output -D USE_CCACHE=ON -D USE_LD=LLD -D USE_WERROR=ON -D RocksDB_ROOT=/opt/rocksdb-6.22.1 -D USE_LIBCXX=1 -G Ninja && ninja -C ${HOME}/cbuild_output -j 84 $@
-#  CC=clang CXX=clang++ LD=lld cmake -S ${HOME}/src/foundationdb -B ${HOME}/cbuild_output -D USE_LIBCXX=1 -D USE_LD=LLD -D USE_CCACHE=ON -D USE_WERROR=ON -D RocksDB_ROOT=/opt/rocksdb-6.22.1 -D FORCE_BOOST_BUILD=ON -G Ninja && ninja -C ${HOME}/cbuild_output -j 84 $@
+  CC=clang CXX=clang++ LD=lld cmake -S ${HOME}/src/foundationdb -B ${HOME}/cbuild_output -D USE_CCACHE=ON -D USE_LD=LLD -D USE_WERROR=ON -D RocksDB_ROOT=/opt/rocksdb-6.27.3 -D USE_LIBCXX=1 -G Ninja && ninja -C ${HOME}/cbuild_output -j 84 $@
 }
 
 function -r() {
 	${HOME}/fdbserver -r $@
 }
 
+function -f() {
+	${HOME}/fdbserver -r simulation --crash --logsize 1024MB -f $@
+}
+
 function c() {
   ccmk fdbserver
+}
+
+function b() {
+  ccmk flowbench
 }
 ```
 

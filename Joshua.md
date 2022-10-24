@@ -21,4 +21,6 @@ CONTAINER ID        IMAGE               COMMAND             CREATED             
 [root@47ac4586a1e2 tmp]# which python3
 /opt/rh/rh-python38/root/usr/bin/python3
 [root@47ac4586a1e2 tmp]# JOSHUA_SEED=1566239177460063150 ./joshua_test
+
+# python3 -m test_harness.app -s 6353129725037996977 --old-binaries-path  ${OLDBINDIR} --no-clean-up  --random-seed 2455225261 --trace-format xml
 ```

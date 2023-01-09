@@ -117,7 +117,7 @@ function mr() {
 # generate seeds for failed Joshua results
 # You need to have pretty_xml.py in place and chmod +x to it
 function xt() {
-~/src/pretty_xml.py "$1" | grep RandomSeed | sed -e 's|.*BuggifyEnabled="\([0-1]*\)".*Determinism.*RandomSeed="\([0-9]*\)" .*TestFile=".*tests/\([a-z_A-Z/.0-9-]*\)" .*|-r simulation --crash --logsize 1024MB -f ./foundationdb/tests/\3 -s \2 \1|' | sed -e 's/\(.*\) 1$/\1 -b on/' -e 's/\(.*\) 0$/\1 -b off/'
+~/src/pretty_xml.py "$1" | grep RandomSeed | sed -e 's|.*BuggifyEnabled="\([0-1]*\)".*Determinism.*RandomSeed="\([0-9]*\)" .*TestFile=".*tests/\([a-z_A-Z/.0-9-]*\)" .*|-r simulation --crash --logsize 1024MB -f ./foundationdb/tests/\3 -s \2 \1|' | sed -e 's/\(.*\) 1$/\1 -b on/' -e 's/\(.*\) 0$/\1 -b off/' -e 's/-2.txt/-2.txt --restarting/' -e 's/-2.toml/-2.toml --restarting/'
 }
 
 function v() {

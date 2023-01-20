@@ -4,6 +4,7 @@
 ```
 # ../src/foundationdb/tests/loopback_cluster/run_custom_cluster.sh .  --stateless_count 4 --stateless_taskset 0xf --logs_count 8 --storage_count 20 --logs_taskset 0xff0 --storage_taskset 0xffff000
 # bin/fdbcli -C ./loopback-cluster/fdb.cluster --exec 'status json' > json
+# bin/fdbserver -C ./loopback-cluster/fdb.cluster -r consistencycheck
 ```
 
 ## Run `fdb_c_unit_tests`

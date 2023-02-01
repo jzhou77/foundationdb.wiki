@@ -1,4 +1,11 @@
+## Notes on failure injection workloads
 
+* Explicitly added in the toml file
+* Certain workloads can claim they dislike some/all of the failure injection workloads, e.g. LowLatency hates Attrition. (and this is defined in the workload file)
+* The workload itself can prevent its injection, base on the use of the database, the count of the existing same workloads, and/or a random number. (and this is defined in tester.actor.cpp, by default; or overridden in the actual workload .actor.cpp file)
+* A compound workload can also prevent creating certain type of workloads, by defining `disabledFailureInjectionWorkloads` in the toml file. See https://github.com/apple/foundationdb/pull/9240
+
+## Workloads
 
 ### `ApiCorrectness.actor.cpp`
 ### `ApiWorkload.actor.cpp`

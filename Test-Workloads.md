@@ -1,5 +1,13 @@
 ## Notes on failure injection workloads
 
+Failure injection workloads are registered with `FailureInjectorFactory`, including:
+* MachineAttrition
+* DiskFailureInjection
+* RandomClogging
+* MoveKeys
+* Rollback
+
+They can be enabled or disabled in the following ways:
 * Explicitly added in the toml file
 * Certain workloads can claim they dislike some/all of the failure injection workloads, e.g. LowLatency hates Attrition. (and this is defined in the workload file)
 * The workload itself can prevent its injection, base on the use of the database, the count of the existing same workloads, and/or a random number. (and this is defined in tester.actor.cpp, by default; or overridden in the actual workload .actor.cpp file)

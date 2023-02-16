@@ -14,3 +14,11 @@ Simulation starts DB with initial configuration https://github.com/jzhou77/found
 ```
 			wait(timeoutError(changeConfiguration(cx, testers, startingConfiguration), 2000.0));
 ```
+This creates a new `ChangeConfig` workload, which perform the configuration change.
+
+
+Normal `fdbcli`'s `exclude` command goes through management API to special key space: 
+```
+const KeyRangeRef excludedServersSpecialKeyRange("\xff\xff/management/excluded/"_sr,
+                                                 "\xff\xff/management/excluded0"_sr);
+```

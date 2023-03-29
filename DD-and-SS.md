@@ -9,6 +9,24 @@ DD sends `WaitMetricsRequest` to SS with a min and max, both initialized to 0. S
 
 `SplitMetricsRequest`: give a key range, SS returns split keys. The complication is the range spans more than one SS.
 
+```
+// The sample will consist of (key, sampled_size) pairs, where sampled_size is
+// an estimate of the size of the values associated with that key. These sizes
+// are used to estimate the size of key ranges and determine split points.
+//
+// It's assumed that there's some overhead involved in the sample,
+// BYTE_SAMPLING_OVERHEAD, which defaults to 100 bytes per entry.
+//
+// The rough goal is for the sample size to be a fixed fraction of the total
+// size of all keys and values, 1/BYTE_SAMPLING_FACTOR, which defaults to 1/250.
+// This includes the overhead, mentioned above.
+//
+// NOTE: This BYTE_SAMPLING_FACTOR and BYTE_SAMPLING_OVERHEAD knobs can't be
+// changed after a database has been created. Data which has been already
+// sampled can't be resampled, and the estimates of the size of key ranges
+// implicitly includes these constants.
+```
+
 ## checkBehind
 Related to watch. If a SS is far behind, watch fires immediately so the watch goes to a different SS.
 

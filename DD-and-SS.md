@@ -5,7 +5,7 @@ A storage server persists its storage server interface in `\xff/serverList/` whe
 ## byteSample
 1 in every 200 keys is sampled and kept at `\xff\xff` key space. It is used by data distribution to make shard movement decisions. In 6.3, Xin added APIs to get sample data.
 
-DD sends `WaitMetricsRequest` to SS with a min and max, both initialized to 0. SS knows the actual value, which is outside [min, max] range, and sends a reply. Now DD knows the actual number, and immediately sends another request with -5% as min, and +5% as max. This continues when actual size is outside the range, and SS sends a reply back. Essentially DD tracks per shard size this way.
+DD sends `WaitMetricsRequest` to SS with a min and max (`trackShardMetrics()` calls `waitStorageMetrics()`), both initialized to 0. SS knows the actual value, which is outside `[min, max]` range, and sends a reply. Now DD knows the actual number, and immediately sends another request with -10% as min, and +10% as max. This continues when actual size is outside the range, and SS sends a reply back. Essentially DD tracks per shard size this way.
 
 `SplitMetricsRequest`: give a key range, SS returns split keys. The complication is the range spans more than one SS.
 
